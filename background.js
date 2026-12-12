@@ -25,7 +25,7 @@
     }
 
     function drawFields(ctx) {
-      const t = frame * 0.0013;
+      const t = frame * 0.0007;
       const w = p.width;
       const h = p.height;
       const reach = Math.max(w, h) * 0.64;
@@ -41,7 +41,7 @@
       particle.y = randomPosition ? p.random(p.height) : (particle.y + p.height) % p.height;
       particle.seed = p.random(1000);
       particle.size = p.random(0.65, 1.75);
-      particle.speed = p.random(0.75, 1.25);
+      particle.speed = p.random(0.45, 0.8);
       particle.along = p.random();
       particle.across = p.random(-1, 1);
       particle.band = Math.floor(p.random(4));
@@ -62,11 +62,11 @@
     function updateParticles(ctx) {
       const w = p.width;
       const h = p.height;
-      const time = frame * 0.014;
+      const time = frame * 0.008;
       const pointerRadius = Math.min(w, h) * 0.34;
       const batches = Array.from({ length: 6 }, () => []);
       for (const particle of particles) {
-        const progress = (particle.along + frame * particle.speed * 0.000045) % 1;
+        const progress = (particle.along + frame * particle.speed * 0.00003) % 1;
         const phase = particle.band * 1.55 + particle.seed * 0.025;
         const across = particle.across;
         const centerY = h * (0.08 + particle.band * 0.28);
