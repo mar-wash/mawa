@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marshall Washington</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Shantell+Sans&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Jacquard+12&family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: white;
-      font-family: 'Shantell Sans', sans-serif;
+      font-family: 'Jacquard 12', sans-serif;
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
@@ -91,7 +91,7 @@
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 5px 18px rgba(85, 205, 252, 0.16);
       color: black;
-      font: 16px 'Shantell Sans', sans-serif;
+      font: 16px 'IBM Plex Mono', monospace;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
@@ -106,7 +106,7 @@
       background: transparent;
       box-shadow: none;
       color: white;
-      font: 24px 'Coral Pixels', cursive;
+      font: 24px 'IBM Plex Mono', monospace;
       filter: blur(0.35px);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 7px rgba(0, 0, 0, 0.8);
     }
@@ -176,7 +176,7 @@
     }
 
     nav a {
-      font-family: 'Shantell Sans', sans-serif;
+      font-family: 'Coral Pixels', cursive;
       font-size: clamp(28px, 4vw, 64px);
       color: black;
       text-decoration: none;
@@ -214,6 +214,7 @@
     .hero-text h1 span { display: block; }
 
     .hero-text .subtitle {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: clamp(16px, 2vw, 24px);
       margin-bottom: 1.5rem;
       color: black;
@@ -256,13 +257,14 @@
     .hero-aside .social-links { margin: 0; }
 
     .bio {
-      font-size: clamp(16px, 1.35vw, 19px);
-      line-height: 1.7;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(14px, 1.2vw, 16px);
+      line-height: 1.45;
       color: black;
     }
 
     .bio p + p {
-      margin-top: 0.9rem;
+      margin-top: 0.55rem;
     }
 
     .link-pink {
@@ -308,7 +310,7 @@
     }
 
     .news-section h2 {
-      font-family: 'Shantell Sans', sans-serif;
+      font-family: 'Coral Pixels', cursive;
       font-size: clamp(40px, 6vw, 64px);
       font-weight: 400;
       margin-bottom: 1.5rem;
@@ -316,6 +318,7 @@
     }
 
     .news-list {
+      font-family: 'IBM Plex Mono', monospace;
       display: flex;
       flex-direction: column;
       gap: 2rem;
@@ -378,6 +381,7 @@
 
       .hero-accent {
         width: 100%;
+        height: auto;
         margin-top: 0.15rem;
       }
 
@@ -388,6 +392,8 @@
       }
 
       .hero-text h1 { font-size: clamp(48px, 9vw, 68px); }
+
+      .bio { font-size: 13px; }
 
       .news-item {
         grid-template-columns: 1fr;

@@ -9,30 +9,10 @@
     let particles = [];
     let pointer = { x: -1000, y: -1000, active: false, strength: 0 };
     let frame = 0;
-    let particleCount = 420;
+    let particleCount = 8000;
 
     function colorWithAlpha(color, alpha) {
       return `rgba(${color[0]},${color[1]},${color[2]},${alpha})`;
-    }
-
-    function resetParticle(particle, randomPosition) {
-      particle.x = randomPosition ? p.random(p.width) : (particle.x + p.width) % p.width;
-      particle.y = randomPosition ? p.random(p.height) : (particle.y + p.height) % p.height;
-      particle.seed = p.random(1000);
-      particle.size = p.random(0.7, 1.8);
-      particle.speed = p.random(0.45, 1.15);
-      particle.tint = p.random() < 0.52 ? blue : pink;
-    }
-
-    function resizeParticles() {
-      const mobile = window.innerWidth < 700;
-      particleCount = Math.round(p.constrain((p.width * p.height) / (mobile ? 3500 : 1900), mobile ? 150 : 360, mobile ? 260 : 700));
-      while (particles.length < particleCount) {
-        const particle = {};
-        resetParticle(particle, true);
-        particles.push(particle);
-      }
-      particles.length = particleCount;
     }
 
     function drawField(ctx, x, y, radius, color, alpha) {
@@ -51,104 +31,81 @@
       const reach = Math.max(w, h) * 0.64;
       const influence = pointer.active ? pointer.strength : 0;
       const shiftX = (pointer.x - w * 0.5) * influence * 0.045;
-      const shiftY = (pointer.y - h * 0.5) * influence * 0.045;
       drawField(ctx, w * (0.17 + 0.065 * p.noise(t, 4)) - shiftX, h * (0.28 + 0.08 * p.noise(8, t)), reach, blue, 0.105);
       drawField(ctx, w * (0.78 + 0.06 * p.noise(t, 12)) + shiftX, h * (0.66 + 0.09 * p.noise(18, t)), reach * 0.92, pink, 0.11);
       drawField(ctx, w * (0.54 + 0.13 * p.noise(t, 24)) + shiftX * 0.45, h * (0.47 + 0.1 * p.noise(31, t)), reach * 0.82, p.noise(t, 30) > 0.5 ? blue : pink, 0.052);
     }
 
-    function drawRibbons(ctx) {
-      const w = p.width;
-      const h = p.height;
-      const t = frame * 0.00075;
-      const mobile = w < 700;
-      ctx.save();
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.filter = mobile ? 'blur(12px)' : 'blur(19px)';
+    function resetParticle(particle, randomPosition) {
+      particle.x = randomPosition ? p.random(p.width) : (particle.x + p.width) % p.width;
+      particle.y = randomPosition ? p.random(p.height) : (particle.y + p.height) % p.height;
+      particle.seed = p.random(1000);
+      particle.size = p.random(0.65, 1.75);
+      particle.speed = p.random(0.75, 1.25);
+      particle.along = p.random();
+      particle.across = p.random(-1, 1);
+      particle.band = Math.floor(p.random(4));
+      particle.tint = p.random() < 0.52 ? blue : pink;
+    }
 
-      for (let ribbon = 0; ribbon < 8; ribbon++) {
-        const color = ribbon % 2 === 0 ? blue : pink;
-        const phase = ribbon * 11.37;
-        const baseY = h * (-0.02 + ribbon * 0.15);
-        const width = h * (0.055 + (ribbon % 3) * 0.026);
-        const points = [];
-        ctx.beginPath();
-        for (let point = 0; point <= 24; point++) {
-          const progress = point / 24;
-          const noise = p.noise(progress * 1.55 + phase, t + phase);
-          const detail = p.noise(progress * 4.1 + phase, t * 1.7 + phase + 30);
-          let x = -w * 0.08 + progress * w * 1.16 + (noise - 0.5) * w * 0.12;
-          let y = baseY + progress * h * ((ribbon % 2 === 0) ? 0.2 : -0.16) + (noise - 0.5) * h * 0.49 + (detail - 0.5) * h * 0.13;
-
-          const eddyX = w * (0.5 + 0.13 * Math.sin(t * 0.8 + phase));
-          const eddyY = h * (0.5 + 0.16 * Math.cos(t * 0.65 + phase));
-          const dx = x - eddyX;
-          const dy = y - eddyY;
-          const eddyStrength = Math.exp(-(dx * dx + dy * dy) / (Math.min(w, h) ** 2 * 0.12)) * 0.42;
-          x += (-dy) * eddyStrength;
-          y += dx * eddyStrength;
-
-          if (pointer.active) {
-            const pointerDx = x - pointer.x;
-            const pointerDy = y - pointer.y;
-            const distance = Math.sqrt(pointerDx * pointerDx + pointerDy * pointerDy);
-            const radius = Math.min(w, h) * 0.36;
-            if (distance < radius) {
-              const force = Math.sin(distance / radius * Math.PI) * pointer.strength * 0.1;
-              x += -pointerDy * force;
-              y += pointerDx * force;
-            }
-          }
-          points.push({ x, y });
-        }
-        ctx.moveTo(points[0].x, points[0].y);
-        for (let point = 1; point < points.length - 1; point++) {
-          const midpointX = (points[point].x + points[point + 1].x) * 0.5;
-          const midpointY = (points[point].y + points[point + 1].y) * 0.5;
-          ctx.quadraticCurveTo(points[point].x, points[point].y, midpointX, midpointY);
-        }
-        ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y);
-        ctx.strokeStyle = colorWithAlpha(color, 0.105 + (ribbon % 3) * 0.014);
-        ctx.lineWidth = width;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.stroke();
-
-        ctx.filter = 'none';
-        ctx.strokeStyle = colorWithAlpha(color, 0.055);
-        ctx.lineWidth = width * 0.28;
-        ctx.stroke();
-        ctx.filter = mobile ? 'blur(12px)' : 'blur(19px)';
+    function resizeParticles() {
+      const mobile = window.innerWidth < 700;
+      particleCount = Math.round(p.constrain((p.width * p.height) / (mobile ? 240 : 200), mobile ? 1500 : 4000, mobile ? 3500 : 10000));
+      while (particles.length < particleCount) {
+        const particle = {};
+        resetParticle(particle, true);
+        particles.push(particle);
       }
-
-      ctx.restore();
+      particles.length = particleCount;
     }
 
     function updateParticles(ctx) {
       const w = p.width;
       const h = p.height;
+      const time = frame * 0.014;
+      const pointerRadius = Math.min(w, h) * 0.34;
+      const batches = Array.from({ length: 6 }, () => []);
       for (const particle of particles) {
-        const angle = p.noise(particle.x * 0.0018, particle.y * 0.0018, frame * 0.0015 + particle.seed) * Math.PI * 4;
-        let vx = Math.cos(angle) * particle.speed;
-        let vy = Math.sin(angle) * particle.speed;
+        const progress = (particle.along + frame * particle.speed * 0.000045) % 1;
+        const phase = particle.band * 1.55 + particle.seed * 0.025;
+        const across = particle.across;
+        const centerY = h * (0.08 + particle.band * 0.28);
+        let x = progress * w + Math.sin(progress * Math.PI * 2.15 - time * 0.7 + phase) * w * 0.055;
+        let y = centerY
+          + Math.sin(progress * Math.PI * 2.1 - time + phase) * h * 0.12
+          + Math.sin(progress * Math.PI * 4.3 + time * 0.62 + phase * 1.4) * h * 0.025
+          + across * h * 0.09;
 
         if (pointer.active) {
-          const dx = particle.x - pointer.x;
-          const dy = particle.y - pointer.y;
-          const distanceSq = dx * dx + dy * dy;
-          const radius = Math.min(w, h) * 0.28;
-          if (distanceSq < radius * radius && distanceSq > 1) {
-            const force = (1 - Math.sqrt(distanceSq) / radius) * pointer.strength * 0.9;
-            vx += (-dy / Math.sqrt(distanceSq)) * force;
-            vy += (dx / Math.sqrt(distanceSq)) * force;
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < pointerRadius) {
+            const influence = Math.sin((1 - distance / pointerRadius) * Math.PI * 0.5) * pointer.strength;
+            const swirl = influence * 0.22;
+            x += -dy * swirl;
+            y += dx * swirl;
           }
         }
 
-        particle.x = (particle.x + vx + w) % w;
-        particle.y = (particle.y + vy + h) % h;
+        particle.x = x;
+        particle.y = y;
+        const density = 1 - Math.abs(across);
+        const opacityLevel = density > 0.66 ? 2 : density > 0.33 ? 1 : 0;
+        const tintLevel = particle.tint === blue ? 0 : 3;
+        batches[tintLevel + opacityLevel].push(particle);
+      }
+
+      const opacity = [0.34, 0.52, 0.7];
+      for (let batch = 0; batch < batches.length; batch++) {
+        const dots = batches[batch];
+        const tint = batch < 3 ? blue : pink;
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size * 0.8, 0, Math.PI * 2);
-        ctx.fillStyle = colorWithAlpha(particle.tint, 0.22 + particle.size * 0.035);
+        for (const particle of dots) {
+          ctx.moveTo(particle.x + particle.size, particle.y);
+          ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = colorWithAlpha(tint, opacity[batch % 3]);
         ctx.fill();
       }
     }
@@ -157,7 +114,6 @@
       const ctx = p.drawingContext;
       ctx.clearRect(0, 0, p.width, p.height);
       drawFields(ctx);
-      drawRibbons(ctx);
       ctx.save();
       ctx.filter = 'none';
       updateParticles(ctx);
