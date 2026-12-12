@@ -70,11 +70,21 @@
         const phase = particle.band * 1.55 + particle.seed * 0.025;
         const across = particle.across;
         const centerY = h * (0.08 + particle.band * 0.28);
-        let x = progress * w + Math.sin(progress * Math.PI * 2.15 - time * 0.7 + phase) * w * 0.055;
-        let y = centerY
-          + Math.sin(progress * Math.PI * 2.1 - time + phase) * h * 0.12
-          + Math.sin(progress * Math.PI * 4.3 + time * 0.62 + phase * 1.4) * h * 0.025
-          + across * h * 0.09;
+        const primaryAngle = progress * Math.PI * 2.1 - time + phase;
+        const secondaryAngle = progress * Math.PI * 4.3 + time * 0.62 + phase * 1.4;
+        const centerX = progress * w + Math.sin(progress * Math.PI * 2.15 - time * 0.7 + phase) * w * 0.09;
+        const ribbonY = centerY
+          + Math.sin(primaryAngle) * h * 0.19
+          + Math.sin(secondaryAngle) * h * 0.045;
+        const slopeX = w + Math.cos(progress * Math.PI * 2.15 - time * 0.7 + phase) * w * 0.09 * Math.PI * 2.15;
+        const slopeY = Math.cos(primaryAngle) * h * 0.19 * Math.PI * 2.1
+          + Math.cos(secondaryAngle) * h * 0.045 * Math.PI * 4.3;
+        const slopeLength = Math.sqrt(slopeX * slopeX + slopeY * slopeY) || 1;
+        const ribbonWidth = h * (0.09 + 0.045 * (0.5 + 0.5 * Math.sin(primaryAngle * 0.7)));
+        let x = centerX - (slopeY / slopeLength) * across * ribbonWidth;
+        let y = ribbonY + (slopeX / slopeLength) * across * ribbonWidth;
+        x += Math.cos(time * 0.8 + particle.seed) * w * 0.003;
+        y += Math.sin(time + particle.seed * 1.3) * h * 0.004;
 
         if (pointer.active) {
           const dx = x - pointer.x;
