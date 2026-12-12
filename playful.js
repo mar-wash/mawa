@@ -57,7 +57,7 @@
   function setEnabled(value) {
     enabled = value;
     toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.textContent = enabled ? 'back to reality' : 'wanna have some fun?';
+    toggle.textContent = enabled ? 'back to reality' : 'psst.. click me!';
     toolbar.hidden = !enabled;
     if (enabled) {
       setTool('draw');

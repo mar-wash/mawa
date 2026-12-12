@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio — Marshall Washington</title>
-  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Micro+5&family=Metrophobic&family=Pangolin&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Shantell+Sans&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: white;
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
@@ -80,24 +80,25 @@
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 5px 18px rgba(85, 205, 252, 0.16);
       color: black;
-      font: 16px 'Pangolin', cursive;
+      font: 16px 'Shantell Sans', sans-serif;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     #fun-toggle {
-      width: 104px;
-      height: 104px;
-      padding: 0.8rem;
-      border: 3px solid #F7A8B8;
-      border-radius: 50%;
-      outline: 2px solid rgba(85, 205, 252, 0.8);
-      background: white;
-      box-shadow: 0 5px 16px rgba(85, 205, 252, 0.22), inset 0 0 0 1px rgba(247, 168, 184, 0.3);
-      font: 18px/1.05 'Coral Pixels', cursive;
-      text-align: center;
+      width: auto;
+      height: auto;
+      padding: 0.3rem 0.45rem;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      box-shadow: none;
+      color: white;
+      font: 24px 'Coral Pixels', cursive;
       transform: rotate(12deg);
-      overflow-wrap: anywhere;
+      filter: blur(0.35px);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 7px rgba(0, 0, 0, 0.8);
     }
 
     .play-control-button:hover { transform: translateY(-2px) rotate(-1deg); }
@@ -146,7 +147,7 @@
       #play-controls { right: 0.75rem; bottom: 0.75rem; }
       .play-control-button, #fun-toggle { padding: 0.55rem 0.8rem; font-size: 14px; }
       .play-color { width: 2.3rem; padding: 0.4rem; }
-      #fun-toggle { width: 84px; height: 84px; padding: 0.55rem; font-size: 15px; }
+      #fun-toggle { padding: 0.3rem 0.45rem; font-size: 19px; }
     }
 
     nav, header, .filters, main { position: relative; z-index: 1; }
@@ -163,7 +164,7 @@
     }
 
     .nav-home {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(20px, 3vw, 40px);
       color: black;
       text-decoration: none;
@@ -174,7 +175,7 @@
 
     .nav-links { display: flex; gap: 2rem; }
     .nav-links a {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(24px, 3.5vw, 52px);
       color: black;
       text-decoration: none;
@@ -209,7 +210,7 @@
     }
 
     .filter-btn {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(18px, 2vw, 28px);
       background: none;
       border: 2px solid black;
@@ -292,7 +293,7 @@
     }
 
     .card-category {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: 14px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -305,7 +306,7 @@
     .cat-hybrid   { color: #58C4A3; }
 
     .card-title {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(18px, 2vw, 26px);
       font-weight: 400;
       line-height: 1.15;
@@ -319,7 +320,7 @@
     }
 
     .tag {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: 12px;
       border: 1px solid rgba(0,0,0,0.25);
       padding: 0.1rem 0.5rem;
@@ -459,7 +460,7 @@
       <button class="play-control-button play-color" type="button" data-color="#F7A8B8" aria-label="Pink drawing color" aria-pressed="false"><span style="background:#F7A8B8"></span></button>
       <button class="play-control-button" type="button" data-action="clear">Clear drawing</button>
     </div>
-    <button id="fun-toggle" type="button" aria-pressed="false">wanna have some fun?</button>
+    <button id="fun-toggle" type="button" aria-pressed="false">psst.. click me!</button>
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js" defer></script>
   <script src="background.js" defer></script>

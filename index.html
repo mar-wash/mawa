@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marshall Washington</title>
-  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Micro+5&family=Metrophobic&family=Pangolin&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Shantell+Sans&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: white;
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
@@ -45,10 +45,7 @@
     }
 
     #play-controls {
-      position: absolute;
-      top: calc(100% - 0.8rem);
-      right: -0.55rem;
-      bottom: auto;
+      position: relative;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -60,6 +57,15 @@
     }
 
     .photo-frame { position: relative; width: 100%; }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.65rem 0 1.5rem;
+    }
 
     #play-tools {
       display: flex;
@@ -84,29 +90,29 @@
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 5px 18px rgba(85, 205, 252, 0.16);
       color: black;
-      font: 16px 'Pangolin', cursive;
+      font: 16px 'Shantell Sans', sans-serif;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     #fun-toggle {
-      width: 104px;
-      height: 104px;
-      padding: 0.8rem;
-      border: 3px solid #F7A8B8;
-      border-radius: 50%;
-      outline: 2px solid rgba(85, 205, 252, 0.8);
-      background: white;
-      box-shadow: 0 5px 16px rgba(85, 205, 252, 0.22), inset 0 0 0 1px rgba(247, 168, 184, 0.3);
-      font: 18px/1.05 'Coral Pixels', cursive;
-      text-align: center;
-      transform: rotate(12deg);
-      overflow-wrap: anywhere;
+      width: auto;
+      height: auto;
+      padding: 0.3rem 0.45rem;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      box-shadow: none;
+      color: white;
+      font: 24px 'Coral Pixels', cursive;
+      filter: blur(0.35px);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 7px rgba(0, 0, 0, 0.8);
     }
 
     .play-control-button:hover { transform: translateY(-2px) rotate(-1deg); }
 
-    #fun-toggle:hover { transform: translateY(-2px) rotate(16deg); }
+    #fun-toggle:hover { transform: translateY(-1px); }
 
     .play-control-button[aria-pressed="true"] {
       background: rgba(85, 205, 252, 0.18);
@@ -152,7 +158,7 @@
     @media (max-width: 700px) {
       .play-control-button, #fun-toggle { padding: 0.55rem 0.8rem; font-size: 14px; }
       .play-color { width: 2.3rem; padding: 0.4rem; }
-      #fun-toggle { width: 84px; height: 84px; padding: 0.55rem; font-size: 15px; }
+      #fun-toggle { padding: 0.3rem 0.45rem; font-size: 19px; }
     }
 
     nav, section { position: relative; z-index: 1; }
@@ -169,7 +175,7 @@
     }
 
     nav a {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(28px, 4vw, 64px);
       color: black;
       text-decoration: none;
@@ -195,10 +201,10 @@
 
     .hero-text h1 {
       font-family: 'Coral Pixels', cursive;
-      font-size: clamp(44px, 7.5vw, 80px);
+      font-size: clamp(48px, 8vw, 96px);
       font-weight: 400;
       line-height: 0.86;
-      margin: 0 0 1.1rem 0.15rem;
+      margin: 0 0 1.35rem 0.15rem;
       text-shadow: 2px 3px 8px rgba(0,0,0,0.18);
       transform: rotate(-4deg);
       transform-origin: left center;
@@ -246,9 +252,7 @@
       fill: #A6CE39;
     }
 
-    .hero-aside .social-links {
-      margin: 0.75rem 0 1.5rem;
-    }
+    .hero-aside .social-links { margin: 0; }
 
     .bio {
       font-size: clamp(16px, 1.35vw, 19px);
@@ -303,7 +307,7 @@
     }
 
     .news-section h2 {
-      font-family: 'Pangolin', cursive;
+      font-family: 'Shantell Sans', sans-serif;
       font-size: clamp(40px, 6vw, 64px);
       font-weight: 400;
       margin-bottom: 1.5rem;
@@ -382,6 +386,8 @@
         align-self: center;
       }
 
+      .hero-text h1 { font-size: clamp(48px, 9vw, 68px); }
+
       .news-item {
         grid-template-columns: 1fr;
         gap: 0.25rem;
@@ -414,18 +420,8 @@
     <div class="hero-aside">
       <div class="photo-frame">
         <img class="hero-accent" src="IMG_6187_2.jpg" alt="Marshall Washington" />
-        <div id="play-controls" aria-label="Playful page tools">
-          <div id="play-tools" hidden>
-            <button class="play-control-button" type="button" data-tool="draw" aria-pressed="true">Draw</button>
-            <button class="play-control-button" type="button" data-tool="move" aria-pressed="false">Move</button>
-            <button class="play-control-button" type="button" data-tool="erase" aria-pressed="false">Erase</button>
-            <button class="play-control-button play-color" type="button" data-color="#55CDFC" aria-label="Blue drawing color" aria-pressed="true"><span style="background:#55CDFC"></span></button>
-            <button class="play-control-button play-color" type="button" data-color="#F7A8B8" aria-label="Pink drawing color" aria-pressed="false"><span style="background:#F7A8B8"></span></button>
-            <button class="play-control-button" type="button" data-action="clear">Clear drawing</button>
-          </div>
-          <button id="fun-toggle" type="button" aria-pressed="false">wanna have some fun?</button>
-        </div>
       </div>
+      <div class="photo-meta">
       <div class="social-links" aria-label="Contact and social links">
         <a href="https://github.com/mar-wash" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.64 0 8.13c0 3.59 2.29 6.63 5.47 7.71.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.15-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.83.72 1.24 1.88.89 2.34.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.03 0-.89.31-1.62.82-2.19-.08-.2-.36-1.04.08-2.17 0 0 .67-.22 2.2.83A7.5 7.5 0 0 1 8 4.85c.68 0 1.36.09 2 .27 1.53-1.05 2.2-.83 2.2-.83.44 1.13.16 1.97.08 2.17.51.57.82 1.29.82 2.19 0 3.13-1.87 3.83-3.65 4.03.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .22.15.48.55.4A8.03 8.03 0 0 0 16 8.13C16 3.64 12.42 0 8 0Z"/></svg>
@@ -436,6 +432,18 @@
         <a href="https://orcid.org/0009-0005-3800-1353" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">
           <svg class="orcid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-4 5.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM9.2 16H6.8v-5h2.4v5Zm3.15 0h-1.9v-5h1.9c2.2 0 3.55.98 3.55 2.5S14.55 16 12.35 16Zm.02-3.35h-.12v1.7h.12c.68 0 1.1-.3 1.1-.85s-.42-.85-1.1-.85Z"/></svg>
         </a>
+      </div>
+      <div id="play-controls" aria-label="Playful page tools">
+        <div id="play-tools" hidden>
+          <button class="play-control-button" type="button" data-tool="draw" aria-pressed="true">Draw</button>
+          <button class="play-control-button" type="button" data-tool="move" aria-pressed="false">Move</button>
+          <button class="play-control-button" type="button" data-tool="erase" aria-pressed="false">Erase</button>
+          <button class="play-control-button play-color" type="button" data-color="#55CDFC" aria-label="Blue drawing color" aria-pressed="true"><span style="background:#55CDFC"></span></button>
+          <button class="play-control-button play-color" type="button" data-color="#F7A8B8" aria-label="Pink drawing color" aria-pressed="false"><span style="background:#F7A8B8"></span></button>
+          <button class="play-control-button" type="button" data-action="clear">Clear drawing</button>
+        </div>
+        <button id="fun-toggle" type="button" aria-pressed="false">psst.. click me!</button>
+      </div>
       </div>
       <section class="news-section">
         <h2>Lately</h2>
