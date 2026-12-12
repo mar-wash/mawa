@@ -15,13 +15,14 @@
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
+      isolation: isolate;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: -2;
       pointer-events: none;
       background: white;
     }
@@ -32,24 +33,26 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
       display: block;
     }
 
     #play-canvas {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
 
+    body.play-mode #play-canvas { z-index: 2; }
+
     #play-controls {
       position: fixed;
       right: 1.25rem;
       bottom: 1.25rem;
-      z-index: 4;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -153,6 +156,10 @@
 
     nav, header, .filters, main { position: relative; z-index: 1; }
 
+    main { z-index: 10; isolation: isolate; }
+
+    body.play-mode main { z-index: 1; }
+
     /* ── NAV ── */
     nav {
       display: flex;
@@ -243,16 +250,15 @@
     }
 
     .card {
+      isolation: isolate;
       break-inside: avoid;
       margin-bottom: 1.25rem;
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #fff !important;
+      opacity: 1 !important;
       border: 1.5px solid rgba(0,0,0,0.10);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
-      opacity: 0;
       transform: translateY(18px);
       animation: fadeUp 0.45s forwards;
     }
@@ -265,7 +271,7 @@
     .card.hidden { display: none; }
 
     @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+      to { transform: translateY(0); }
     }
 
     /* stagger */
@@ -283,7 +289,7 @@
       width: 100%;
       display: block;
       object-fit: cover;
-      background: #E4F3F3;
+      background: #FFFFFF;
     }
 
     /* placeholder coloured thumbs */

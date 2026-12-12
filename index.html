@@ -15,13 +15,14 @@
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
+      isolation: isolate;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: -2;
       pointer-events: none;
       background: white;
     }
@@ -32,18 +33,20 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
       display: block;
     }
 
     #play-canvas {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
+
+    body.play-mode #play-canvas { z-index: 2; }
 
     #play-controls {
       position: relative;
