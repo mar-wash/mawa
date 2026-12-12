@@ -4,28 +4,152 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio — Marshall Washington</title>
-  <link href="https://fonts.googleapis.com/css2?family=Micro+5&family=Metrophobic&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Micro+5&family=Metrophobic&family=Pangolin&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: white;
-      font-family: 'Metrophobic', sans-serif;
+      font-family: 'Pangolin', cursive;
       color: black;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    #blob-canvas {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: white;
+    }
+
+    #fluid-background {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      display: block;
     }
 
-    nav, main { position: relative; z-index: 1; }
+    #play-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #play-controls {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+      width: max-content;
+      max-width: calc(100vw - 1.5rem);
+    }
+
+    #play-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      max-width: 100%;
+      padding: 0.45rem;
+      border: 1px solid rgba(85, 205, 252, 0.3);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 18px rgba(85, 205, 252, 0.12);
+    }
+
+    #play-tools[hidden] { display: none; }
+
+    .play-control-button,
+    #fun-toggle {
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(85, 205, 252, 0.55);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 5px 18px rgba(85, 205, 252, 0.16);
+      color: black;
+      font: 16px 'Pangolin', cursive;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    #fun-toggle {
+      width: 104px;
+      height: 104px;
+      padding: 0.8rem;
+      border: 3px solid #F7A8B8;
+      border-radius: 50%;
+      outline: 2px solid rgba(85, 205, 252, 0.8);
+      background: white;
+      box-shadow: 0 5px 16px rgba(85, 205, 252, 0.22), inset 0 0 0 1px rgba(247, 168, 184, 0.3);
+      font: 18px/1.05 'Coral Pixels', cursive;
+      text-align: center;
+      transform: rotate(12deg);
+      overflow-wrap: anywhere;
+    }
+
+    .play-control-button:hover { transform: translateY(-2px) rotate(-1deg); }
+    #fun-toggle:hover { transform: translateY(-2px) rotate(16deg); }
+
+    .play-control-button[aria-pressed="true"] {
+      background: rgba(85, 205, 252, 0.18);
+      border-color: rgba(85, 205, 252, 0.8);
+    }
+
+    .play-control-button:focus-visible,
+    #fun-toggle:focus-visible { outline: 3px solid #55CDFC; outline-offset: 3px; }
+
+    .play-color {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.65rem;
+      padding: 0.45rem;
+    }
+
+    .play-color span {
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 50%;
+    }
+
+    .move-active h1,
+    .move-active h2,
+    .move-active p,
+    .move-active img,
+    .move-active .news-item,
+    .move-active .card { cursor: grab; }
+
+    .move-active:active h1,
+    .move-active:active h2,
+    .move-active:active p,
+    .move-active:active img,
+    .move-active:active .news-item,
+    .move-active:active .card { cursor: grabbing; }
+
+    .draw-active, .move-active { touch-action: none; }
+
+    @media (max-width: 700px) {
+      #play-controls { right: 0.75rem; bottom: 0.75rem; }
+      .play-control-button, #fun-toggle { padding: 0.55rem 0.8rem; font-size: 14px; }
+      .play-color { width: 2.3rem; padding: 0.4rem; }
+      #fun-toggle { width: 84px; height: 84px; padding: 0.55rem; font-size: 15px; }
+    }
+
+    nav, header, .filters, main { position: relative; z-index: 1; }
 
     /* ── NAV ── */
     nav {
@@ -39,7 +163,7 @@
     }
 
     .nav-home {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Pangolin', cursive;
       font-size: clamp(20px, 3vw, 40px);
       color: black;
       text-decoration: none;
@@ -50,7 +174,7 @@
 
     .nav-links { display: flex; gap: 2rem; }
     .nav-links a {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Pangolin', cursive;
       font-size: clamp(24px, 3.5vw, 52px);
       color: black;
       text-decoration: none;
@@ -66,10 +190,12 @@
     }
 
     header h1 {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Coral Pixels', cursive;
       font-size: clamp(48px, 7vw, 96px);
       font-weight: 400;
       line-height: 1;
+      transform: rotate(-2deg);
+      transform-origin: left center;
     }
 
     /* ── FILTER TABS ── */
@@ -83,7 +209,7 @@
     }
 
     .filter-btn {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Pangolin', cursive;
       font-size: clamp(18px, 2vw, 28px);
       background: none;
       border: 2px solid black;
@@ -179,7 +305,7 @@
     .cat-hybrid   { color: #58C4A3; }
 
     .card-title {
-      font-family: 'Micro 5', monospace;
+      font-family: 'Pangolin', cursive;
       font-size: clamp(18px, 2vw, 26px);
       font-weight: 400;
       line-height: 1.15;
@@ -193,7 +319,7 @@
     }
 
     .tag {
-      font-family: 'Metrophobic', sans-serif;
+      font-family: 'Pangolin', cursive;
       font-size: 12px;
       border: 1px solid rgba(0,0,0,0.25);
       padding: 0.1rem 0.5rem;
@@ -216,12 +342,10 @@
 </head>
 <body>
 
-  <canvas id="blob-canvas"></canvas>
-
   <nav>
     <a class="nav-home" href="index.html">← Home</a>
     <div class="nav-links">
-      <a href="MW_CV_2026.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      <a href="MarshallWashington_CV_InfoSci_Final%20(1).pdf" target="_blank" rel="noopener noreferrer">CV</a>
     </div>
   </nav>
 
@@ -254,7 +378,7 @@
      <img class="card-thumb" src="image.png" style="height:210px;"/>
       <div class="card-body">
         <div class="card-category cat-art">Research</div>
-        <div class="card-title"> Multilingual ADVersarial Benchmark Extending BLUFF </div>
+        <div class="card-title"> Multilingual Adversarial Benchmark Extending BLUFF </div>
         <div class="card-tags">
           <a class="tag" href="#">Multilingual Benchmarking</a>
           <a class="tag" href="#">Multilingual and Low-Resource NLP</a>
@@ -325,6 +449,21 @@
 
   </main>
 
+  <canvas id="play-canvas" aria-hidden="true"></canvas>
+  <div id="play-controls" aria-label="Playful page tools">
+    <div id="play-tools" hidden>
+      <button class="play-control-button" type="button" data-tool="draw" aria-pressed="true">Draw</button>
+      <button class="play-control-button" type="button" data-tool="move" aria-pressed="false">Move</button>
+      <button class="play-control-button" type="button" data-tool="erase" aria-pressed="false">Erase</button>
+      <button class="play-control-button play-color" type="button" data-color="#55CDFC" aria-label="Blue drawing color" aria-pressed="true"><span style="background:#55CDFC"></span></button>
+      <button class="play-control-button play-color" type="button" data-color="#F7A8B8" aria-label="Pink drawing color" aria-pressed="false"><span style="background:#F7A8B8"></span></button>
+      <button class="play-control-button" type="button" data-action="clear">Clear drawing</button>
+    </div>
+    <button id="fun-toggle" type="button" aria-pressed="false">wanna have some fun?</button>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js" defer></script>
+  <script src="background.js" defer></script>
+  <script src="playful.js" defer></script>
   <script>
     // ── FILTER ──
     const btns = document.querySelectorAll('.filter-btn');
@@ -361,62 +500,6 @@ btns.forEach(btn => {
   });
 
 });
-    // ── BLOBS ──
-    const canvas = document.getElementById('blob-canvas');
-    const ctx = canvas.getContext('2d');
-
-    const COLORS = [
-      { r: 85,  g: 205, b: 252 },
-      { r: 85,  g: 205, b: 252 },
-      { r: 247, g: 168, b: 184 },
-      { r: 247, g: 168, b: 184 },
-      { r: 255, g: 255, b: 255 },
-    ];
-
-    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-    const blobs = COLORS.map((color, i) => ({
-      color,
-      baseX: [0.15, 0.75, 0.85, 0.25, 0.5][i],
-      baseY: [0.25, 0.15, 0.7,  0.75, 0.5][i],
-      factorX: [ 0.45, -0.35,  0.28, -0.40,  0.20][i],
-      factorY: [ 0.40,  0.30, -0.38,  0.35, -0.25][i],
-      radius: [420, 380, 400, 360, 340][i],
-      x: 0, y: 0,
-    }));
-
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    resize();
-    window.addEventListener('resize', resize);
-
-    blobs.forEach(b => { b.x = b.baseX * window.innerWidth; b.y = b.baseY * window.innerHeight; });
-
-    function lerp(a, b, t) { return a + (b - a) * t; }
-
-    function draw() {
-      const W = canvas.width, H = canvas.height;
-      const mx = mouse.x / W - 0.5;
-      const my = mouse.y / H - 0.5;
-      ctx.clearRect(0, 0, W, H);
-      blobs.forEach(b => {
-        const tx = b.baseX * W + mx * W * b.factorX * 2;
-        const ty = b.baseY * H + my * H * b.factorY * 2;
-        b.x = lerp(b.x, tx, 0.09);
-        b.y = lerp(b.y, ty, 0.09);
-        const { r, g } = b.color; const blue = b.color.b;
-        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
-        grad.addColorStop(0,   `rgba(${r},${g},${blue},0.7)`);
-        grad.addColorStop(0.5, `rgba(${r},${g},${blue},0.35)`);
-        grad.addColorStop(1,   `rgba(${r},${g},${blue},0)`);
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
   </script>
 
 </body>
