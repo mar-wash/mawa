@@ -213,20 +213,26 @@
     .filter-btn {
       font-family: 'Coral Pixels', cursive;
       font-size: clamp(18px, 2vw, 28px);
-      background: none;
-      border: 2px solid black;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 7px;
       padding: 0.2rem 0.9rem 0.1rem;
       cursor: pointer;
-      transition: background 0.18s, color 0.18s;
+      transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
       color: black;
       letter-spacing: 0.03em;
     }
 
-    .filter-btn:hover,
+    .filter-btn:hover { background: rgba(85, 205, 252, 0.08); }
+
     .filter-btn.active {
-      background: white;
+      background: rgba(85, 205, 252, 0.16);
+      border-color: #55CDFC;
+      box-shadow: 0 2px 9px rgba(85, 205, 252, 0.14);
       color: black;
     }
+
+    .filter-btn:focus-visible { outline: 2px solid #F7A8B8; outline-offset: 3px; }
 
     main {
       max-width: 1000px;
